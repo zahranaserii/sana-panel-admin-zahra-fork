@@ -1,3 +1,4 @@
+import { displayFileName } from '@/utils/fileName';
 import { PaperClipOutlined } from '@ant-design/icons';
 
 import { type UploadedFile } from '@/types/common';
@@ -25,7 +26,7 @@ export const FileInput = ({
     {value && (
       <span className="inline-flex items-center gap-1 text-xs text-ink-soft">
         <PaperClipOutlined />
-        {value.name}
+        {displayFileName(value.name)}
       </span>
     )}
   </div>

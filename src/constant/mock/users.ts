@@ -41,4 +41,22 @@ export const MOCK_MANAGED_USERS: MockManagedUser[] = [
     companyId: null,
     roles: [{ roleId: 2, persianTitle: 'کاربر شعبه', allowedScopeType: 1 }],
   },
+  // رکورد قدیمی برای تست نمایش خطای نام و موبایل هنگام ویرایش
+  {
+    id: 3,
+    userName: 'legacy.test',
+    mobileNumber: '0912',
+    nationalCode: '0012345628',
+    password: 'LegacyTest1!',
+    email: null,
+    personId: null,
+    isActive: true,
+    creationTime: '2025-01-01T10:00:00',
+    fullName: 'کاربر آزمایشی123',
+    userCode: '398',
+    branchCode: '150003',
+    branchName: 'شعبه آزمایشی',
+    companyId: null,
+    roles: [{ roleId: 2, persianTitle: 'کاربر شعبه', allowedScopeType: 1 }],
+  },
 ];

@@ -35,7 +35,8 @@ import type {
 
 import { apiClient } from '../../../../services/http/apiClient';
 import type { ErrorType , BodyType } from '../../../../services/http/apiClient';
-import { toAspNetFormData } from '../../../../services/http/formData';
+import { managerApprovalFormData } from '../../../../services/http/formData';
+import { creditApprovalFormData } from '../../../../services/http/formData';
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
@@ -160,7 +161,7 @@ export const approvalsManagerDecide = (
  options?: SecondParameter<typeof apiClient>,signal?: AbortSignal
 ) => {
 
-      const formData = toAspNetFormData(approvalsManagerDecideBody)
+      const formData = managerApprovalFormData(approvalsManagerDecideBody)
       return apiClient<CommandResponsesDecisionResultDto>(
       {url: `/facility-management/ManagerApprovals/Decisions`, method: 'POST',
       headers: {'Content-Type': 'multipart/form-data', },
@@ -322,7 +323,7 @@ export const approvalsCreditDecide = (
  options?: SecondParameter<typeof apiClient>,signal?: AbortSignal
 ) => {
 
-      const formData = toAspNetFormData(approvalsCreditDecideBody)
+      const formData = creditApprovalFormData(approvalsCreditDecideBody)
       return apiClient<CommandResponsesDecisionResultDto>(
       {url: `/facility-management/CreditApprovals/Decisions`, method: 'POST',
       headers: {'Content-Type': 'multipart/form-data', },

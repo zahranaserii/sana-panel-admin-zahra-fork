@@ -41,7 +41,19 @@ const common = (input: string, target: string) => ({
 });
 
 /** رفتار متفاوت با پیش‌فرض متد HTTP */
+const uploadForm = (name: string) => ({ formData: { path: formData.path, name } });
+
 const OPERATIONS = {
+  Companies_Create: uploadForm('companyAgreementFormData'),
+  Companies_Update: uploadForm('companyAgreementFormData'),
+  Companies_CancelContract: uploadForm('contractCancellationFormData'),
+  Companies_BalancesSave: uploadForm('balanceDocumentFormData'),
+  Companies_BalanceDocumentsUpload: uploadForm('balanceDocumentFormData'),
+  Personnel_Import: uploadForm('personnelImportFormData'),
+  Personnel_Delete: uploadForm('personnelDeletionFormData'),
+  Approvals_ManagerDecide: uploadForm('managerApprovalFormData'),
+  Approvals_CreditDecide: uploadForm('creditApprovalFormData'),
+
   /** POST ولی فقط محاسبه/نمایش است و چیزی ذخیره نمی‌کند */
   Loans_Preview: { query: { useQuery: true, useMutation: false } },
   /** GET ولی اثر جانبی دارد (پایان نشست) */

@@ -1,3 +1,4 @@
+import { displayFileName } from '@/utils/fileName';
 import { DeleteOutlined, DownloadOutlined } from '@ant-design/icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { App } from 'antd';
@@ -44,7 +45,7 @@ export const AverageDocsTable = ({ companyId }: { companyId: number }) => {
   const confirmDelete = (doc: BalanceDocument) =>
     modal.confirm({
       title: 'حذف مستند',
-      content: `مستند «${doc.file?.fileName ?? ''}» حذف می‌شود.`,
+      content: `مستند «${displayFileName(doc.file?.fileName ?? '')}» حذف می‌شود.`,
       okText: 'حذف',
       okButtonProps: { danger: true },
       cancelText: 'انصراف',
@@ -58,7 +59,11 @@ export const AverageDocsTable = ({ companyId }: { companyId: number }) => {
       render: (value?: string | null) => (value ? toPersianDigits(value) : '—'),
     },
     { title: 'نوع مستند', dataIndex: 'documentType' },
-    { title: 'فایل', dataIndex: ['file', 'fileName'] },
+    {
+      title: 'فایل',
+      dataIndex: ['file', 'fileName'],
+      render: (name?: string) => displayFileName(name ?? ''),
+    },
     {
       title: 'توضیحات',
       dataIndex: 'description',

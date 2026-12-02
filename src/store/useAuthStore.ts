@@ -33,7 +33,7 @@ export const useAuthStore = create<AuthState>()((set) => ({
       // secure: true,
       secure: window.location.protocol === 'https:',
       sameSite: 'strict',
-      expires: options?.expiresInDays,
+      expires: options?.expiresInDays ?? 1,
     });
     set({ token });
   },

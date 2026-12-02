@@ -14,9 +14,10 @@ test('edit user: role comes from roles, success shows the backend message', asyn
 
   await page.goto('/users');
   await expect(page.getByRole('cell', { name: 'branch', exact: true })).toBeVisible();
-  await expect(page.getByText('تعداد کل: ۲ رکورد', { exact: true })).toBeVisible();
+  await expect(page.getByText('تعداد کل: ۳ رکورد', { exact: true })).toBeVisible();
   await page
-    .getByRole('row', { name: /کاربر شعبه/ })
+    .getByRole('row')
+    .filter({ has: page.getByRole('cell', { name: 'branch', exact: true }) })
     .getByRole('button', { name: /ویرایش/ })
     .click();
 
@@ -100,4 +101,27 @@ test('mobile number and national code are required and appear in the new user ro
   const edit = page.getByRole('dialog', { name: 'ویرایش کاربر' });
   await expect(edit.getByLabel('شماره موبایل')).toHaveValue('09121234567');
   await expect(edit.getByLabel('کد ملی')).toHaveValue('0012345679');
+});
+
+test('legacy mock user shows both errors on open and can be saved after correction', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await context.addCookies([
+    { name: 'sana_token', value: 'mock-token-admin', url: new URL('/users', baseURL).origin },
+  ]);
+  await page.goto('/users');
+  const row = page
+    .getByRole('row')
+    .filter({ has: page.getByRole('cell', { name: 'legacy.test', exact: true }) });
+  await row.getByRole('button', { name: /ویرایش/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'ویرایش کاربر' });
+  await expect(dialog.getByText(/نام و نام خانوادگی را فقط/)).toBeVisible();
+  await expect(dialog.getByText(/شماره موبایل باید ۱۱ رقم باشد/)).toBeVisible();
+  await dialog.getByLabel('نام و نام خانوادگی کاربر').fill('کاربر آزمایشی');
+  await dialog.getByLabel('شماره موبایل').fill('09120000003');
+  await dialog.getByRole('button', { name: 'ذخیره تغییرات' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(row.getByRole('cell', { name: 'کاربر آزمایشی', exact: true })).toBeVisible();
 });

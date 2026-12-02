@@ -44,16 +44,28 @@ test('main pages work on the backend models (mock) without errors', async ({ pag
   await go(page, '/companies');
   await expect(page.getByRole('cell', { name: 'شرکت فناوران پارس' })).toBeVisible();
   await expect(page.getByText(/لغوشده در/)).toBeVisible();
-  await page
+  const editCompany = page
     .getByRole('row', { name: /فناوران پارس/ })
-    .getByRole('button', { name: /ویرایش/ })
-    .click();
+    .getByRole('button', { name: /ویرایش/ });
+  await editCompany.click();
+  const companyDialog = page.getByRole('dialog');
   await expect(page.getByLabel('نام شرکت')).toHaveValue('شرکت فناوران پارس');
+  await companyDialog.locator('input[type=file]').setInputFiles({
+    name: 'abcdefghijk.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.4'),
+  });
+  await expect(companyDialog.getByText('abcdefghij….pdf', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'ذخیره تغییرات' }).click();
   await expect(page.getByText(/به‌روزرسانی شد/)).toBeVisible();
+  await expect(companyDialog).toBeHidden();
+  await editCompany.click();
+  await expect(companyDialog.getByText('company_ag….pdf', { exact: true })).toBeVisible();
+  await companyDialog.getByRole('button', { name: 'انصراف' }).click();
+  await expect(companyDialog).toBeHidden();
   await pickCompany(page, 'شرکت فناوران پارس');
   await expect(page.getByText('مستندات ثبت‌شده میانگین موجودی')).toBeVisible();
-  await expect(page.getByRole('cell', { name: 'نامه-میانگین.pdf' })).toBeVisible();
+  await expect(page.getByRole('cell', { name: 'نامه-میانگ….pdf' })).toBeVisible();
 
   // staff
   await go(page, '/staff');

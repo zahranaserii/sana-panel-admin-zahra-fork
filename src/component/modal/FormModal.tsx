@@ -12,6 +12,7 @@ export interface FormModalProps<T> extends Omit<ModalProps, 'onOk' | 'children'>
   /** با زدن دکمه تأیید و معتبر بودن فرم صدا زده می‌شود؛ اگر Promise برگرداند تا پایانش لودینگ نمایش داده می‌شود */
   onSubmit: (values: T) => void | Promise<unknown>;
   initialValues?: Partial<T>;
+  validateInitialValues?: boolean;
   columns?: FormColumns;
   form?: FormInstance<T>;
   /** بعد از ثبت موفق مودال بسته شود (پیش‌فرض true) */
@@ -23,6 +24,8 @@ export const FormModal = <T,>({
   children,
   onSubmit,
   initialValues,
+  validateInitialValues = false,
+  loading,
   columns = 1,
   form: externalForm,
   closeOnSuccess = true,
@@ -38,6 +41,13 @@ export const FormModal = <T,>({
   useEffect(() => {
     if (open) form.setFieldsValue((initialValues ?? {}) as never);
   }, [open, initialValues, form]);
+
+  useEffect(() => {
+    if (open && validateInitialValues && initialValues && !loading) {
+      // Form.Item displays validation errors inline.
+      void form.validateFields().catch(() => undefined);
+    }
+  }, [open, validateInitialValues, initialValues, loading, form]);
 
   const handleFinish = async (values: T) => {
     setSubmitting(true);
@@ -57,6 +67,7 @@ export const FormModal = <T,>({
   return (
     <Modal
       open={open}
+      loading={loading}
       okText={okText}
       onOk={() => form.submit()}
       onCancel={onCancel}

@@ -10,6 +10,7 @@ import { useMemo } from 'react';
 import { toast } from 'sonner';
 
 import {
+  getCompaniesGetQueryKey,
   getCompaniesLookupQueryKey,
   getCompaniesSearchQueryKey,
   useBasicInfoSchemes,
@@ -76,6 +77,7 @@ export const CompanyFormModal = ({ open, companyId, onClose }: CompanyFormModalP
   });
 
   const onSaved = (saved: CompanyDetail) => {
+    if (companyId) queryClient.setQueryData(getCompaniesGetQueryKey(companyId), saved);
     void queryClient.invalidateQueries({ queryKey: getCompaniesSearchQueryKey() });
     void queryClient.invalidateQueries({ queryKey: getCompaniesLookupQueryKey() });
     toast.success(
@@ -133,6 +135,7 @@ export const CompanyFormModal = ({ open, companyId, onClose }: CompanyFormModalP
       columns={2}
       loading={isEdit && isFetching}
       initialValues={initialValues}
+      validateInitialValues={isEdit && Boolean(detail)}
       onCancel={onClose}
       onSubmit={submit}
     >

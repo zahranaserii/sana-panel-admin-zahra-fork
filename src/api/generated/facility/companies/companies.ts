@@ -40,7 +40,9 @@ import type {
 
 import { apiClient } from '../../../../services/http/apiClient';
 import type { ErrorType , BodyType } from '../../../../services/http/apiClient';
-import { toAspNetFormData } from '../../../../services/http/formData';
+import { companyAgreementFormData } from '../../../../services/http/formData';
+import { contractCancellationFormData } from '../../../../services/http/formData';
+import { balanceDocumentFormData } from '../../../../services/http/formData';
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
@@ -165,7 +167,7 @@ export const companiesCreate = (
  options?: SecondParameter<typeof apiClient>,signal?: AbortSignal
 ) => {
 
-      const formData = toAspNetFormData(companiesCreateBody)
+      const formData = companyAgreementFormData(companiesCreateBody)
       return apiClient<ReadModelsCompanyDetailsDto>(
       {url: `/facility-management/Companies`, method: 'POST',
       headers: {'Content-Type': 'multipart/form-data', },
@@ -419,7 +421,7 @@ export const companiesUpdate = (
  options?: SecondParameter<typeof apiClient>,signal?: AbortSignal
 ) => {
 
-      const formData = toAspNetFormData(companiesUpdateBody)
+      const formData = companyAgreementFormData(companiesUpdateBody)
       return apiClient<ReadModelsCompanyDetailsDto>(
       {url: `/facility-management/Companies/${id}`, method: 'PUT',
       headers: {'Content-Type': 'multipart/form-data', },
@@ -557,7 +559,7 @@ export const companiesCancelContract = (
  options?: SecondParameter<typeof apiClient>,signal?: AbortSignal
 ) => {
 
-      const formData = toAspNetFormData(companiesCancelContractBody)
+      const formData = contractCancellationFormData(companiesCancelContractBody)
       return apiClient<ReadModelsCompanyDetailsDto>(
       {url: `/facility-management/Companies/${id}/Cancel`, method: 'POST',
       headers: {'Content-Type': 'multipart/form-data', },
@@ -811,7 +813,7 @@ export const companiesBalancesSave = (
  options?: SecondParameter<typeof apiClient>,signal?: AbortSignal
 ) => {
 
-      const formData = toAspNetFormData(companiesBalancesSaveBody)
+      const formData = balanceDocumentFormData(companiesBalancesSaveBody)
       return apiClient<ReadModelsCompanyBalancesDto>(
       {url: `/facility-management/Companies/${id}/Balances`, method: 'PUT',
       headers: {'Content-Type': 'multipart/form-data', },
@@ -980,7 +982,7 @@ export const companiesBalanceDocumentsUpload = (
  options?: SecondParameter<typeof apiClient>,signal?: AbortSignal
 ) => {
 
-      const formData = toAspNetFormData(companiesBalanceDocumentsUploadBody)
+      const formData = balanceDocumentFormData(companiesBalanceDocumentsUploadBody)
       return apiClient<ReadModelsBalanceDocumentDto[] | null>(
       {url: `/facility-management/Companies/${id}/Balances/Documents`, method: 'POST',
       headers: {'Content-Type': 'multipart/form-data', },

@@ -12,6 +12,8 @@ test('OTP replaces the form inside the login frame before entering the panel', a
   const logo = loginFrame.getByRole('img', { name: 'سانا', exact: true });
   await expect(logo).toBeVisible();
   await expect(otpStep).toHaveCount(0);
+  await expect(page.getByLabel('نام کاربری')).toHaveAttribute('autocomplete', 'off');
+  await expect(page.getByLabel('رمز عبور')).toHaveAttribute('autocomplete', 'new-password');
   await page.getByLabel('نام کاربری').fill('admin');
   await page.getByLabel('رمز عبور').fill('admin');
   await expect(page.getByRole('img', { name: 'تصویر کپچا' })).toBeVisible();

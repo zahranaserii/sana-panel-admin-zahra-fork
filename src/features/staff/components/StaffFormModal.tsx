@@ -86,6 +86,7 @@ export const StaffFormModal = ({ open, companyId, staffId, onClose }: StaffFormM
       columns={2}
       loading={isEdit && isFetching}
       initialValues={initialValues}
+      validateInitialValues={isEdit && Boolean(detail)}
       onCancel={onClose}
       onSubmit={submit}
     >

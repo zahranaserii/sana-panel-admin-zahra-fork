@@ -103,6 +103,7 @@ export const UserFormModal = ({ open, userId, onClose }: UserFormModalProps) => 
       columns={2}
       loading={isEdit && isFetching}
       initialValues={initialValues}
+      validateInitialValues={isEdit && Boolean(detail)}
       onCancel={onClose}
       onSubmit={mutateAsync}
     >

@@ -35,7 +35,8 @@ import type {
 
 import { apiClient } from '../../../../services/http/apiClient';
 import type { ErrorType , BodyType } from '../../../../services/http/apiClient';
-import { toAspNetFormData } from '../../../../services/http/formData';
+import { personnelDeletionFormData } from '../../../../services/http/formData';
+import { personnelImportFormData } from '../../../../services/http/formData';
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
@@ -398,7 +399,7 @@ export const personnelDelete = (
  options?: SecondParameter<typeof apiClient>,signal?: AbortSignal
 ) => {
 
-      const formData = toAspNetFormData(personnelDeleteBody)
+      const formData = personnelDeletionFormData(personnelDeleteBody)
       return apiClient<boolean>(
       {url: `/facility-management/Personnel/${id}/Delete`, method: 'POST',
       headers: {'Content-Type': 'multipart/form-data', },
@@ -559,7 +560,7 @@ export const personnelImport = (
  options?: SecondParameter<typeof apiClient>,signal?: AbortSignal
 ) => {
 
-      const formData = toAspNetFormData(personnelImportBody)
+      const formData = personnelImportFormData(personnelImportBody)
       return apiClient<ReadModelsPersonnelImportResultDto>(
       {url: `/facility-management/Companies/${companyId}/Personnel/Import`, method: 'POST',
       headers: {'Content-Type': 'multipart/form-data', },

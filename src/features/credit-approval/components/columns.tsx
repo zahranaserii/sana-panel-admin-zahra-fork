@@ -1,3 +1,4 @@
+import { displayFileName } from '@/utils/fileName';
 import { CheckOutlined, CloseOutlined, EditOutlined, PaperClipOutlined } from '@ant-design/icons';
 import { type ColumnsType } from 'antd/es/table';
 
@@ -31,7 +32,7 @@ const renderDocuments = (row: CreditApprovalItem) =>
           icon={<PaperClipOutlined />}
           onClick={() => void download(row, file)}
         >
-          {file.fileName}
+          {displayFileName(file.fileName ?? '')}
         </Button>
       ))}
     </div>

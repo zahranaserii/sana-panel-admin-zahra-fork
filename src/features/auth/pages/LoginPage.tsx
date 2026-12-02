@@ -74,11 +74,14 @@ export const LoginPage = ({ username, onSubmit }: LoginPageProps) => {
             maxLength={20}
             prefix={<UserOutlined />}
             placeholder="نام کاربری"
-            autoComplete="username"
+            autoComplete="off"
           />
         </FormItem>
         <FormItem name="password" label="رمز عبور" required>
-          <PasswordInput classNames={{ input: 'not-placeholder-shown:text-left' }} />
+          <PasswordInput
+            autoComplete="new-password"
+            classNames={{ input: 'not-placeholder-shown:text-left' }}
+          />
         </FormItem>
         <FormItem name="captchaValue" rules={[captchaRule]} label="کد امنیتی" required>
           <TextInput
