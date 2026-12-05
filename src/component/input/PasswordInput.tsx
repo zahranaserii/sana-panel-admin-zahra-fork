@@ -11,6 +11,7 @@ export const PasswordInput = ({
   ...rest
 }: PasswordInputProps) => (
   <Input.Password
+    classNames={{ input: '[direction:ltr] text-left placeholder:text-right' }}
     maxLength={30}
     prefix={prefix}
     autoComplete={autoComplete}

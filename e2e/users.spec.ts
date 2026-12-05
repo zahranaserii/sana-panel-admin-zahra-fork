@@ -43,6 +43,8 @@ test('mobile number and national code are required and appear in the new user ro
   await page.getByRole('button', { name: 'افزودن کاربر' }).click();
   const dialog = page.getByRole('dialog', { name: 'افزودن کاربر' });
   const submit = dialog.getByRole('button', { name: 'ثبت کاربر' });
+  await expect(dialog.getByLabel('نام کاربری', { exact: true })).toHaveCSS('direction', 'ltr');
+  await expect(dialog.getByLabel('رمز عبور', { exact: true })).toHaveCSS('direction', 'ltr');
   await dialog.getByLabel('نام کاربری').fill('new.user');
   await dialog.getByLabel('رمز عبور').fill('test-password1');
   const fullName = dialog.getByLabel('نام و نام خانوادگی کاربر');

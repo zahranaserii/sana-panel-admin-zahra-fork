@@ -114,7 +114,11 @@ export const UserFormModal = ({ open, userId, onClose }: UserFormModalProps) => 
         label="نام کاربری"
         required
       >
-        <TextInput maxLength={20} autoComplete="off" dir="ltr" />
+        <TextInput
+          maxLength={20}
+          autoComplete="off"
+          classNames={{ input: '[direction:ltr] text-left placeholder:text-right' }}
+        />
       </FormItem>
       <FormItem
         name="password"
