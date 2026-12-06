@@ -11,6 +11,10 @@ import { ProtectedRoute } from './ProtectedRoute';
 
 // همه صفحات به‌صورت lazy لود می‌شوند؛ Suspense در لی‌اوت‌ها اسکلتون نمایش می‌دهد
 const LoginFlow = lazyPage(() => import('@/features/auth/LoginFlow'), 'LoginFlow');
+const NotFoundPage = lazyPage(
+  () => import('@/features/not-found/pages/NotFoundPage'),
+  'NotFoundPage',
+);
 const HomePage = lazyPage(() => import('@/features/home/pages/HomePage'), 'HomePage');
 const BaseInfoPage = lazyPage(
   () => import('@/features/base-info/pages/BaseInfoPage'),
@@ -74,8 +78,14 @@ export const router = createBrowserRouter([
       { path: ROUTES.DASHBOARD, element: <DashboardPage /> },
       { path: ROUTES.USERS, element: <UsersPage /> },
       { path: ROUTES.CHANGE_LOG, element: <ChangeLogPage /> },
-      // صفحات هر بخش بعداً در features ساخته و اینجا اضافه می‌شوند
-      { path: '*', element: <HomePage /> },
     ],
+  },
+  {
+    path: '*',
+    element: (
+      <Suspense fallback={<FullPageLoading />}>
+        <NotFoundPage />
+      </Suspense>
+    ),
   },
 ]);
